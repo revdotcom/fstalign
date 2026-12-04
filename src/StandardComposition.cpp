@@ -55,6 +55,7 @@ StandardCompositionFst::StandardCompositionFst(const fst::StdFst &fstA, const fs
     auto sub_label_id_ = symbols_.Find(fst_options.symSub);
     auto del_label_id_ = symbols_.Find(fst_options.symDel);
     auto ins_label_id_ = symbols_.Find(fst_options.symIns);
+    auto sw_label_id_ = symbols_.Find("<sw>");
     if (sub_label_id_ == fst::kNoSymbol || del_label_id_ == fst::kNoSymbol || ins_label_id_ == fst::kNoSymbol) {
         logger_->error("Could not find special edit symbols ('{}', '{}', '{}') in the symbol table.", fst_options.symSub, fst_options.symDel, fst_options.symIns);
         throw std::runtime_error("Missing special symbols in symbol table.");
@@ -96,11 +97,11 @@ StandardCompositionFst::StandardCompositionFst(const fst::StdFst &fstA, const fs
         } else {
             // Standard symbol edits - exactly as in develop version
             halfEdit1.AddArc(0, StdArc(sid, sid, 0, 0)); // id:id
-            halfEdit1.AddArc(0, StdArc(sid, sub_label_id_, substitution_cost / 2, 0)); // id:sub
+            if (sid != sw_label_id_) halfEdit1.AddArc(0, StdArc(sid, sub_label_id_, substitution_cost / 2, 0)); // id:sub
             halfEdit1.AddArc(0, StdArc(sid, del_label_id_, deletion_cost / 2, 0)); // id:del
 
             halfEdit2.AddArc(0, StdArc(sid, sid, 0, 0)); // id:id
-            halfEdit2.AddArc(0, StdArc(sub_label_id_, sid, substitution_cost / 2, 0)); // sub:id
+            if (sid != sw_label_id_) halfEdit2.AddArc(0, StdArc(sub_label_id_, sid, substitution_cost / 2, 0)); // sub:id
             halfEdit2.AddArc(0, StdArc(ins_label_id_, sid, insertion_cost / 2, 0)); // ins:id
         }
     }
