@@ -26,6 +26,7 @@ class IComposition : public fst::VectorFst<fst::StdArc> {
   int ins_label_id_ = 1;
   int del_label_id_ = 2;
   int sub_label_id_ = 3;
+  int sw_label_id_ = -1;  // <sw> (speaker switch): correct, ins or del only, never sub
 
  public:
   IComposition() {}

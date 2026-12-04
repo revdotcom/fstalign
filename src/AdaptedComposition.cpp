@@ -60,6 +60,7 @@ AdaptedCompositionFst::AdaptedCompositionFst(const fst::StdFst &fstA, const fst:
     sub_label_id_ = symbols_->Find(fst_options.symSub);
     del_label_id_ = symbols_->Find(fst_options.symDel);
     ins_label_id_ = symbols_->Find(fst_options.symIns);
+    sw_label_id_ = symbols_->Find("<sw>");
 
     // Initialize entity/synonym label vectors
     SetSymbols(&symbols);
@@ -389,6 +390,9 @@ bool AdaptedCompositionFst::TryGetArcsAtState(StateId fromStateId, vector<fst::S
             }
         }
         // --- End Strict Punctuation Check ---
+        if (arcA.ilabel == sw_label_id_ || arcB.olabel == sw_label_id_) {
+            skip_substitution = true;
+        }
         
         if (!skip_substitution) {
           // --- Favored Substitution Cost Check ---

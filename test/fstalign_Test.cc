@@ -249,6 +249,13 @@ TEST_CASE_METHOD(UniqueTestsFixture, "main-standard-composition()") {
     REQUIRE_THAT(result, Contains("speaker 1 WER: 0/12 = 0.0000"));
   }
 
+  SECTION("sw_1 (<sw> never substituted)") {
+    const auto result = exec(command("wer", approach, "sw_1.ref.txt", "sw_1.hyp.txt", sbs_output));
+
+    REQUIRE_THAT(result, Contains("WER: 4/14 = 0.2857"));
+    REQUIRE_THAT(result, Contains("WER: INS:2 DEL:2 SUB:0"));
+  }
+
   SECTION("short file") {
     const auto result = exec(command("wer", approach, "short.ref.nlp", "short.hyp.nlp", sbs_output, "", TEST_SYNONYMS));
 
@@ -642,6 +649,13 @@ TEST_CASE_METHOD(UniqueTestsFixture, "main-adapted-composition()") {
     // Single speaker and super high context, should be nan
     REQUIRE_THAT(result, Contains("Speaker switch WER: 0/0"));
     REQUIRE_THAT(result, Contains("speaker 1 WER: 0/12 = 0.0000"));
+  }
+
+  SECTION("sw_1 (<sw> never substituted)") {
+    const auto result = exec(command("wer", approach, "sw_1.ref.txt", "sw_1.hyp.txt", sbs_output));
+
+    REQUIRE_THAT(result, Contains("WER: 4/14 = 0.2857"));
+    REQUIRE_THAT(result, Contains("WER: INS:2 DEL:2 SUB:0"));
   }
 
   SECTION("short file") {
